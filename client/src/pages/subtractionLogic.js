@@ -68,3 +68,13 @@ export async function fetchSubtractionF(username) {
     return null;
   }
 }
+
+export async function fetchIncSubtraction(username) {
+  try {
+      await apiFetch("/score/subtraction", {
+        method: "POST",
+        body: JSON.stringify({ username }),
+        headers: { "Content-Type": "application/json" },
+  });
+  } catch {}
+}

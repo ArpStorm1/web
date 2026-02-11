@@ -67,3 +67,13 @@ export async function fetchAdditionF(username) {
     return null;
   }
 }
+
+export async function fetchIncAddition(username) {
+  try {
+      await apiFetch("/score/addition", {
+        method: "POST",
+        body: JSON.stringify({ username }),
+        headers: { "Content-Type": "application/json" },
+  });
+  } catch {}
+}

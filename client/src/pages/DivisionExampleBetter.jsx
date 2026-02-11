@@ -7,7 +7,8 @@ import {
   LEVEL_TEXT,
   makeQuestion,
   levelFromDivisionF,
-  fetchDivisionF
+  fetchDivisionF,
+  fetchIncDivision
 } from "./divisionLogic";
 import { savePracticeState, clearPracticeState, getPracticeState } from "./practiceState";
 
@@ -92,11 +93,7 @@ export default function DivisionExampleBetter() {
     const username = localStorage.getItem("username");
     if (!username) return;
     try {
-      await fetch("/score/division", {
-        method: "POST",
-        body: JSON.stringify({ username }),
-        headers: { "Content-Type": "application/json" },
-      });
+      await fetchIncDivision(username);
     } catch {}
   }
 

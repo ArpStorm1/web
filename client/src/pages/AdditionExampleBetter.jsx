@@ -9,7 +9,8 @@ import {
   LEVEL_TEXT,
   makeQuestion,
   levelFromAdditionF,
-  fetchAdditionF
+  fetchAdditionF,
+  fetchIncAddition
 } from "./additionLogic";
 import { savePracticeState, clearPracticeState, getPracticeState } from "./practiceState";
 
@@ -97,11 +98,7 @@ export default function AdditionExampleBetter() {
     const username = localStorage.getItem("username");
     if (!username) return;
     try {
-      await fetch("/score/addition", {
-        method: "POST",
-        body: JSON.stringify({ username }),
-        headers: { "Content-Type": "application/json" },
-      });
+      await fetchIncAddition(username);
     } catch {}
   }
 

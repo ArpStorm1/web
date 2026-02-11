@@ -65,3 +65,13 @@ export async function fetchDivisionF(username) {
     return null;
   }
 }
+
+export async function fetchIncDivision(username) {
+  try {
+      await apiFetch("/score/division", {
+        method: "POST",
+        body: JSON.stringify({ username }),
+        headers: { "Content-Type": "application/json" },
+  });
+  } catch {}
+}

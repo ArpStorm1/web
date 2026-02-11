@@ -7,7 +7,8 @@ import {
   LEVEL_TEXT,
   makeQuestion,
   levelFromMultiplicationF,
-  fetchMultiplicationF
+  fetchMultiplicationF,
+  fetchIncMultiplication
 } from "./multiplicationLogic";
 import { savePracticeState, clearPracticeState, getPracticeState } from "./practiceState";
 
@@ -92,11 +93,7 @@ export default function MultiplicationExampleBetter() {
     const username = localStorage.getItem("username");
     if (!username) return;
     try {
-      await fetch("/score/multiplication", {
-        method: "POST",
-        body: JSON.stringify({ username }),
-        headers: { "Content-Type": "application/json" },
-      });
+      await fetchIncMultiplication(username);
     } catch {}
   }
 

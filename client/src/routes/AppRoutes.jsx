@@ -6,11 +6,11 @@ import Register from "../pages/Register.jsx";
 import About from "../pages/About.jsx";
 import Start from "../pages/Start.jsx";
 
-import AdditionPractice from "../pages/AdditionPractice.jsx";
-import SubtractionPractice from "../pages/SubtractionPractice.jsx";
-import MultiplicationPractice from "../pages/MultiplicationPractice.jsx";
-import DivisionPractice from "../pages/DivisionPractice.jsx";
-import PracticePercent from "../pages/PracticePercent.jsx";
+import AdditionPractice from "../pages/AdditionExampleBetter.jsx";
+import SubtractionPractice from "../pages/SubtractionExampleBetter.jsx";
+import MultiplicationPractice from "../pages/MultiplicationExampleBetter.jsx";
+import DivisionPractice from "../pages/DivisionExampleBetter.jsx";
+import PracticePercent from "../pages/PracticePercentBetter.jsx";
 import CatStory from "../pages/CatStory.jsx";
 
 import ParentLogin from "../pages/ParentLogin.jsx";

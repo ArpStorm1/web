@@ -68,3 +68,13 @@ export async function fetchMultiplicationF(username) {
     return null;
   }
 }
+
+export async function fetchIncMultiplication(username) {
+  try {
+      await apiFetch("/score/multiplication", {
+        method: "POST",
+        body: JSON.stringify({ username }),
+        headers: { "Content-Type": "application/json" },
+  });
+  } catch {}
+}

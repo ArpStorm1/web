@@ -7,7 +7,8 @@ import {
   LEVEL_TEXT,
   makeQuestion,
   levelFromSubtractionF,
-  fetchSubtractionF
+  fetchSubtractionF,
+  fetchIncSubtraction
 } from "./subtractionLogic";
 import { savePracticeState, clearPracticeState, getPracticeState } from "./practiceState";
 
@@ -92,11 +93,7 @@ export default function SubtractionExampleBetter() {
     const username = localStorage.getItem("username");
     if (!username) return;
     try {
-      await fetch("/score/subtraction", {
-        method: "POST",
-        body: JSON.stringify({ username }),
-        headers: { "Content-Type": "application/json" },
-      });
+      await fetchIncSubtraction(username);
     } catch {}
   }
 
